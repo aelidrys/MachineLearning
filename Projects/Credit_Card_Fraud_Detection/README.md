@@ -42,11 +42,11 @@
 
 | Model | Optimal Threshold | Precision | Recall | F1-Score | PR-AUC |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Logistic Regression** | 0.25 | 0.75 | 0.82 | 0.79 | 0.94 |
-| **Neural Network** | 0.29 | 0.76 | 0.80 | 0.78 | 0.94 |
-| **Focal Loss (Logistic Reg)** | 0.31 | 0.76 | 0.85 | 0.80 | 0.94 |
-| **Random Forest** | 0.49 | 0.76 | 0.79 | 0.78 | 0.95 |
-| **XGBoost** | 0.39 | 0.74 | 0.72 | 0.73 | 0.95 |
-| **CatBoost** | 0.31 | 0.77 | 0.84 | 0.80 | 0.96 |
-| **LightGBM** | 0.02 | 0.69 | 0.78 | 0.73 | 0.92 |
-| **Soft Voting Ensemble** | 0.40 | 0.76 | 0.85 | 0.80 | 0.94 |
+| **CatBoost** | 0.21 | 0.77 | 0.85 | 0.81 | 0.96 |
+| **Logistic Regression** | 0.59 | 0.76 | 0.85 | 0.80 | 0.95 |
+| **Neural Network** | 0.13 | 0.76 | 0.85 | 0.80 | 0.95 |
+| **Focal Loss (Logistic Reg)** | 0.39 | 0.76 | 0.85 | 0.80 | 0.95 |
+| **Soft Voting Ensemble** | 0.32 | 0.76 | 0.85 | 0.80 | 0.95 |
+| **Random Forest** | 0.35 | 0.76 | 0.82 | 0.79 | 0.96 |
+| **XGBoost** | 0.15 | 0.75 | 0.81 | 0.78 | 0.95 |
+| **LightGBM** | 0.04 | 0.76 | 0.76 | 0.76 | 0.96 |

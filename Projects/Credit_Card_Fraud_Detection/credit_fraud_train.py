@@ -31,9 +31,9 @@ def train_model(X, Y, model_name):
         model2 = MLPClassifier(hidden_layer_sizes=(10,), max_iter=5000)
         model3 = XGBClassifier(n_estimators=50, max_depth=25, learning_rate=0.1, objective='binary:logistic')
         model4 = CatBoostClassifier(iterations=1000, learning_rate=0.01, depth=6, verbose=0)
-        model = VotingClassifier(estimators=[('logr', model1), ('nn', model2), ('xgb', model3), ('cb', model4)], voting='soft', weights=[1.5, 1, 1, 1.5])
+        model = VotingClassifier(estimators=[('logr', model1), ('nn', model2), ('xgb', model3), ('cb', model4)], voting='soft', weights=[1, 1, 1, 1])
     elif model_name == 'xgboost':
-        model = XGBClassifier(n_estimators=50, max_depth=25, learning_rate=0.1, objective='binary:logistic')
+        model = XGBClassifier(n_estimators=50, max_depth=25, learning_rate=0.1, objective='binary:logistic', scale_pos_weight=1)
     elif model_name == 'catboost':
         model = CatBoostClassifier(iterations=1000, learning_rate=0.01, depth=8, verbose=0)
     elif model_name == 'lightgbm':
@@ -66,7 +66,8 @@ def best_threshold(model, X, Y):
 
 def main():
     parser = argparse.ArgumentParser(description="Credit Card Fraud Detection Training Script")
-    parser.add_argument('--data', type=str, default='data/train.csv', help='Path to the training data')
+    parser.add_argument('--train_data', type=str, default='data/train.csv', help='Path to the training data')
+    parser.add_argument('--val_data', type=str, default='data/val.csv', help='Path to the validation data')
     parser.add_argument('--sample', type=int, default=0, help='1 to sample the training data or 0 to not sample it')
     parser.add_argument('--model', type=str, default='logisticReg', 
             help='logisticReg to train model using Logistic Regression'
@@ -84,10 +85,10 @@ def main():
     args = parser.parse_args()
 
     # Load the training data
-    data = load_data(args.data)
+    train_data, val_data = load_data(args.train_data, args.val_data)
 
     # Preprocess the data
-    X_train, X_val, Y_train, Y_val, bounds = preprocess_data(data)
+    X_train, X_val, Y_train, Y_val, bounds = preprocess_data(train_data, val_data)
 
     # Sample the training data to handle class imbalance
     if args.sample == 1:
@@ -107,7 +108,7 @@ def main():
     
     # Evaluate the model on the test dataset
     if args.eval == 1:
-        data = load_data('data/test.csv')
+        data, _ = load_data('data/test.csv')
         X, Y = preprocess_eval_data(data)
         evaluate_model(model, threshold, X, Y, args.model, "test")
     
