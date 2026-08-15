@@ -27,7 +27,7 @@ def train_model(X, Y, model_name):
     elif model_name == 'neuralNet':
         model = MLPClassifier(hidden_layer_sizes=(20,), max_iter=5000)
     elif model_name == 'voting':
-        model1 = LogisticRegression(class_weight='balanced')
+        model1 = LogisticRegression()
         model2 = MLPClassifier(hidden_layer_sizes=(10,), max_iter=5000)
         model3 = XGBClassifier(n_estimators=50, max_depth=25, learning_rate=0.1, objective='binary:logistic')
         model4 = CatBoostClassifier(iterations=1000, learning_rate=0.01, depth=6, verbose=0)

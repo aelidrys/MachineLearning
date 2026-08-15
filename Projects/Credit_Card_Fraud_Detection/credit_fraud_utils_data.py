@@ -5,6 +5,7 @@ from sklearn.model_selection import train_test_split
 from collections import Counter
 from imblearn.over_sampling import SMOTE
 from imblearn.under_sampling import RandomUnderSampler
+from sklearn.ensemble import RandomForestClassifier
 
 
 
