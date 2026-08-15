@@ -8,10 +8,14 @@ from imblearn.under_sampling import RandomUnderSampler
 
 
 
-def load_data(file_path) -> pd.DataFrame:
+def load_data(train_file_path, val_file_path=None) -> pd.DataFrame:
     try:
-        data = pd.read_csv(file_path)
-        return data
+        train_data = pd.read_csv(train_file_path)
+        if val_file_path:
+            val_data = pd.read_csv(val_file_path)
+        else:
+            val_data = None
+        return train_data, val_data
     except Exception as e:
         raise FileNotFoundError(f"Error loading data: {e}")
 
@@ -77,14 +81,20 @@ def split_data(X, Y):
 
 
 # Preprocess the data by treating outliers, splitting data, and selecting relevant features
-def preprocess_data(data):
+def preprocess_data(train_data, val_data=None):
     selected_features = ['V7', 'V10', 'V11', 'V12', 'V14', 'V16', 'V17', 'V18']
     selected_features.append('Class')
-    data = features_selection(data, selected_features)
-
-    X = data.drop(columns=['Class'], errors='ignore')
-    Y = data['Class']
-    X_train, X_val, Y_train, Y_val = split_data(X, Y)
+    train_data = features_selection(train_data, selected_features)
+    if val_data is not None:
+        val_data = features_selection(val_data, selected_features)
+        X_train = train_data.drop(columns=['Class'], errors='ignore')
+        Y_train = train_data['Class']
+        X_val = val_data.drop(columns=['Class'], errors='ignore')
+        Y_val = val_data['Class']
+    else:
+        X = train_data.drop(columns=['Class'], errors='ignore')
+        Y = train_data['Class']
+        X_train, X_val, Y_train, Y_val = split_data(X, Y)
     X_train, bounds = treat_outliers(X_train)
     X_val, _ = treat_outliers(X_val, bounds)
 
@@ -105,7 +115,7 @@ def preprocess_eval_data(data, bounds=[]):
 # SMOTE oversampling
 def oversample_data(X, Y, random_state=42):
     counter = Counter(Y)
-    factor, majority_size = 65, counter[0]
+    factor, majority_size = 100, counter[0]
     new_size = int(majority_size / factor)
     print(f"over new_size: {new_size}")
     
@@ -119,7 +129,7 @@ def oversample_data(X, Y, random_state=42):
 # Undesampling data
 def undersample_data(X, Y, random_state=42):
     counter = Counter(Y)
-    factor, minority_size = 40, counter[1]
+    factor, minority_size = 80, counter[1]
     new_size = int(minority_size * factor)
     print(f"under new_size: {new_size}")
     
