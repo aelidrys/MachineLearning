@@ -59,7 +59,10 @@
 
 ---
 ### Feed forword (practice examlple)
-#### Let's assume that the activation function f is the square function, $$f(x) = x^2$$
+#### Let's assume that the activation function f is the square function: $$f(x) = x^2$$
+![](./imgs/nn_graph3.png)
+
+### Feed forword (practice examlple)
 
 ---
 ## Content
