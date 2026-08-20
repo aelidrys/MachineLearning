@@ -147,38 +147,40 @@ $$\frac{\partial \text{loss}}{\partial h2_{\text{net}}} = 29 \cdot 2 \cdot 54 = 
 
 - ###### **For the Top W2 Weight (value = 3):**
 ##### $\longrightarrow$ The output from $h1$ was 196.
-$$\frac{\partial \text{loss}}{\partial W2_{\text{top}}} = \left( \frac{\partial \text{loss}}{\partial \text{out}} \right) \cdot \left( \frac{\partial \text{out}}{\partial W2_{\text{top}}} \right)$$
-$$\frac{\partial \text{loss}}{\partial W2_{\text{top}}} = 29 \cdot 196 = 5684$$
+$$\frac{\partial \text{loss}}{\partial W2_1} = \left( \frac{\partial \text{loss}}{\partial \text{out}} \right) \cdot \left( \frac{\partial \text{out}}{\partial W2_1} \right)$$
+$$\frac{\partial \text{loss}}{\partial W2_1} = 29 \cdot 196 = 5684$$
 
 - ###### **For the Bottom W2 Weight (value = 2):**
 ##### $\longrightarrow$ The output from $h2$ was 729.
-$$\frac{\partial \text{loss}}{\partial W2_{\text{bottom}}} = \left( \frac{\partial \text{loss}}{\partial \text{out}} \right) \cdot \left( \frac{\partial \text{out}}{\partial W2_{\text{bottom}}} \right)$$
-$$\frac{\partial \text{loss}}{\partial W2_{\text{bottom}}} = 29 \cdot 729 = 21141$$
+$$\frac{\partial \text{loss}}{\partial W2_2} = \left( \frac{\partial \text{loss}}{\partial \text{out}} \right) \cdot \left( \frac{\partial \text{out}}{\partial W2_2} \right)$$
+$$\frac{\partial \text{loss}}{\partial W2_2} = 29 \cdot 729 = 21141$$
 
 
 ### Step 5: Going Back to the First Weights (W1)
-##### $\longrightarrow$ Finally, we calculate the blame for the very first weights (`W1`). We use the blame from the nodes they connect to ($h1_{\text{net}} = 2436$ and $h2_{\text{net}} = 3132$) and multiply by the input data ($X$).
-##### $\longrightarrow$ *Note: As shown in the image, the inputs (4 and 3) are grouped into a simplified total input $X = 7$ for the gradient calculation.*
+##### $\longrightarrow$ Finally, we calculate the blame for the very first weights (`W1`). We use the blame from the nodes they connect to ($h1_{\text{net}} = 2436$ and $h2_{\text{net}} = 3132$) and multiply by the specific input data ($x_1 = 4$ and $x_2 = 3$) traveling along each connection.
 
 - ###### **The Weights connected to Node h1:**
 ##### $\longrightarrow$ We use $h1$'s blame from Step 3, which is **2436**.
-$$\frac{\partial \text{loss}}{\partial W1\_1} = \left( \frac{\partial \text{loss}}{\partial h1_{\text{net}}} \right) \cdot \left( \frac{\partial h1_{\text{net}}}{\partial W1\_1} \right)$$
-$$\frac{\partial \text{loss}}{\partial W1\_1} = (2436) \cdot 7 = 17052$$
+$$\frac{\partial \text{loss}}{\partial W1_1} = \left( \frac{\partial \text{loss}}{\partial h1_{\text{net}}} \right) \cdot x_1$$
+$$\frac{\partial \text{loss}}{\partial W1_1} = 2436 \cdot 4 = 9744$$
+
+<br>
+
+$$\frac{\partial \text{loss}}{\partial W1_3} = \left( \frac{\partial \text{loss}}{\partial h1_{\text{net}}} \right) \cdot x_2$$
+$$\frac{\partial \text{loss}}{\partial W1_3} = 2436 \cdot 3 = 7308$$
 
 - ###### **The Weights connected to Node h2:**
 ##### $\longrightarrow$ We use $h2$'s blame from Step 3, which is **3132**.
-$$\frac{\partial \text{loss}}{\partial W1\_2} = \left( \frac{\partial \text{loss}}{\partial h2_{\text{net}}} \right) \cdot \left( \frac{\partial h2_{\text{net}}}{\partial W1\_2} \right)$$
-$$\frac{\partial \text{loss}}{\partial W1\_2} = (3132) \cdot 7 = 21924$$
+$$\frac{\partial \text{loss}}{\partial W1_2} = \left( \frac{\partial \text{loss}}{\partial h2_{\text{net}}} \right) \cdot x_1$$
+$$\frac{\partial \text{loss}}{\partial W1_2} = 3132 \cdot 4 = 12528$$
+
+<br>
+
+$$\frac{\partial \text{loss}}{\partial W1_4} = \left( \frac{\partial \text{loss}}{\partial h2_{\text{net}}} \right) \cdot x_2$$
+$$\frac{\partial \text{loss}}{\partial W1_4} = 3132 \cdot 3 = 9396$$
 
 ---
 
 #### Summary
-##### $\longrightarrow$ By linking together simple multiplications (the Chain Rule), we successfully traced the final error of 29 all the way back through the nodes and finally to the weights.
+##### $\longrightarrow$ By linking together simple multiplications (the Chain Rule), we successfully traced the final error of 29 all the way back through the nodes and finally to each individual weight.
 ##### $\longrightarrow$ The network will now use these final large numbers to adjust its weights and become more accurate in the next round!
----
-
-## Content
-- [x] **introduction to Neural Netwirk**
-- [x] **Neural Network structer**
-- [x] **feed forword**
-- [x] **Backpropagation**
