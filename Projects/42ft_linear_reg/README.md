@@ -164,5 +164,7 @@ This loop iterates until the derivative of the cost function approaches zero (ba
 ## 📈 Visualization & Inference
 
 - **Visualizing the Fit:** Utilizing `matplotlib.pyplot`, I plotted the actual dataset points against our model's predictions to visually confirm that the algorithm successfully learned the underlying trend in the data.
-  ![](./statics/Figure_1.png)
+
+  <img src="./statics/Figure_1.png" width=1000 ></img>
+
 - **State Persistence:** Once the model reaches convergence, the optimized weights are saved to a `weights.csv` file. This allows a separate, lightweight inference script to instantly predict the price of a car for a newly provided mileage without needing to retrain the model.
