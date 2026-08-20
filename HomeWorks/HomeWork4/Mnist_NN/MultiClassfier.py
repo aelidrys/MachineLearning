@@ -1,5 +1,4 @@
 import numpy as np
-import pandas as pd
 from numpy.linalg import norm
 from sklearn.metrics import accuracy_score
 
@@ -30,8 +29,7 @@ class MultiClassfier:
         out2 = self.tanh(net2)
         net3 = out2.dot(self.W3) + self.b3
         out3 = self.softmax_batch(net3)
-        # if test:
-        #     print(f'out3_shape: {out3.shape}')
+        
         return out1, out2, out3
     
     def dtanh(self, y):   # tanh derivative
@@ -133,7 +131,7 @@ class MultiClassfier:
         y_pred = np.argmax(y_propa, axis=1)
         y = np.argmax(y, axis=1)
         tp = np.sum([1 if y_pred[i] == y[i] else 0 for i in range(y.shape[0])])
-        accuracy = tp / y.shape[0]
+        accuracy = accuracy_score(y, y_pred)
         
         if test:
             print(f"True Predictions: {tp}, Total: {y.shape[0]}")
