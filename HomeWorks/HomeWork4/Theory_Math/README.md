@@ -18,4 +18,16 @@
 
 ### Problem 3: Softmax Derivative
 
+#### part 1 diagonal $\frac{\partial S(x_i)}{\partial x_i}$.
 
+### $\frac{\partial S(x_1)}{\partial x_1} = \frac{e^{x_1}(e^{x_1}+e^{x_2}+e^{x_3})-e^{x_1}(e^{x_1})}{(e^{x_1}+e^{x_2}+e^{x_3})^2} = \frac{e^{2x_1}+e^{x_1}(e^{x_2}+e^{x_3})-e^{2x_1}}{(e^{x_1}+e^{x_2}+e^{x_3})^2}$
+
+### $\frac{\partial S(x_1)}{\partial x_1} = \frac{e^{x_1}(e^{x_2}+e^{x_3})}{(e^{x_1}+e^{x_2}+e^{x_3})^2} = \frac{e^{x_1}}{(e^{x_1}+e^{x_2}+e^{x_3})} \frac{e^{x_2}+e^{x_3}}{(e^{x_1}+e^{x_2}+e^{x_3})} = S(x_1) \frac{e^{x_2}+e^{x_3}}{e^{x_1}+e^{x_2}+e^{x_3}}$
+
+### $\frac{\partial S(x_1)}{\partial x_1} = S(x_1) \frac{e^{x_2}+e^{x_3}+e^{x_1}-e^{x_1}}{e^{x_1}+e^{x_2}+e^{x_3}} = S(x_1) (\frac{e^{x_2}+e^{x_3}+e^{x_1}}{e^{x_1}+e^{x_2}+e^{x_3}} - \frac{e^{x_1}}{e^{x_1}+e^{x_2}+e^{x_3}}) = S(x_1)(1-S(x_1))$
+
+#### part 2 $\frac{\partial S(x_i)}{\partial x_j}$
+
+### $\frac{\partial S(x_1)}{\partial x_2} = \frac{0-e^{x_1}(e^{x_2})}{(e^{x_1}+e^{x_2}+e^{x_3})^2} = -\frac{e^{x_1}}{e^{x_1}+e^{x_2}+e^{x_3}}  \frac{e^{x_2}}{e^{x_1}+e^{x_2}+e^{x_3}} = -s(x_1)S(x_2)$
+
+### Problem 4: Softmax Derivative Implementation
