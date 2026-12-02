@@ -176,4 +176,4 @@ Since 0.17 < 0.5, the model predicts **class 0 (fail)**.
 
 **Key idea:** logistic regression = linear equation + sigmoid/softmax + cross-entropy loss.
 
-<img src="images/log_reg_conclusin.png" width=1000 />
+<img src="images/log_reg_conclusion.png" width=1000 />
