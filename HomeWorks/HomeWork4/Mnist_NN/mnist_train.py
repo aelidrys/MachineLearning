@@ -1,7 +1,5 @@
-import pandas as pd
-import numpy as np
 import pickle
-from MultiClassfier import MultiClassfier
+from HomeWorks.HomeWork4.Mnist_NN.MultiClassfier import MultiClassfier
 from mnist_data_utils import download_mnist_dataset, load_mnist_data
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import OneHotEncoder

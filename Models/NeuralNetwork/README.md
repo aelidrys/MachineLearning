@@ -33,7 +33,7 @@ A **neural network** is a machine learning program, or model, that makes decisio
 ##### $\longrightarrow$ Neural networks start from the foundation of linear models like linear regression, and extend them by adding hidden layers and non-linear activation functions, allowing them to learn more complex patterns.
 
 ##### $\longrightarrow$ In the graph below, we extend the linear regression model by adding a hidden layer in the middle. Without apply any activation function.
-<img src="imgs/nn_graph1.png" width=800>
+<img src="imgs/nn_structur1.png" width=800>
 
 ##### $\longrightarrow$ Since we do not apply any activation function, the overall transformation remains linear:
 
@@ -47,7 +47,7 @@ A **neural network** is a machine learning program, or model, that makes decisio
 
 ##### $\longrightarrow$ But we need to make it a non-linear transformation this is why we add activation functions
 
-<img src="imgs/nn_graph2.png" width=1000>
+<img src="imgs/nn_structur2.png" width=1000>
 
 
 ### Neural Networks Layers and Neurons
@@ -64,21 +64,143 @@ A **neural network** is a machine learning program, or model, that makes decisio
 ##### $\longrightarrow$ Let's assume that the activation function f is the square function: $f(x) = x^2$
 
 
-<img src="imgs/nn_graph3.png" width=1000>
+<img src="imgs/forword1.png" width=1000>
 
 ##### $\longrightarrow$ The previous graph shows the feed forword of one example this is way $N = 1$
 ##### $\longrightarrow$ Here is the feed forword results.
 
-<img src="imgs/nn_graph4.png" width=700>
+<img src="imgs/forword2.png" width=700>
 
 ### backword (practice examlple)
 
-<img src="imgs/nn_graph5.png" width=800>
+##### $\longrightarrow$ When a neural network makes a prediction, it is rarely 100% correct. **Backpropagation** is the process of figuring out exactly who to "blame" for that error.
+##### $\longrightarrow$ We do this by walking backward through the network, from the final output back to the starting weights and biases. At each step, we use the **Chain Rule**.
+
+##### $\longrightarrow$ The Chain Rule simply says:
+##### **Total Blame = (Blame from the step ahead) × (How much this specific step changed things)**
+##### $\longrightarrow$ Or in math terms:
+##### **Final Gradient = (Upstream Gradient) × (Local Gradient)**
 
 ---
-## Content
-- [x] **introduction to Neural Netwirk**
-- [x] **Neural Network structer**
-- [ ] **practice examlple**
-  - [x] **feed forword**
-  - [ ] **Backpropagation**
+
+### The Big Picture: Full Chain Rule Expressions
+
+##### $\longrightarrow$ **1. For Output Weights and Bias ($W2, b2$):**
+$$\frac{\partial \text{loss}}{\partial W2_1} = \frac{\partial \text{loss}}{\partial \text{out}} \cdot \frac{\partial \text{out}}{\partial W2_1} = (\text{out} - t) \cdot h1_{\text{out}}$$
+$$\frac{\partial \text{loss}}{\partial W2_2} = \frac{\partial \text{loss}}{\partial \text{out}} \cdot \frac{\partial \text{out}}{\partial W2_2} = (\text{out} - t) \cdot h2_{\text{out}}$$
+
+$$\frac{\partial \text{loss}}{\partial b2} = \frac{\partial \text{loss}}{\partial \text{out}} \cdot \frac{\partial \text{out}}{\partial b2} = (\text{out} - t) \cdot 1$$
+
+##### $\longrightarrow$ **2. For Hidden Layer Weights and Bias ($W1, b1$):**
+$$\frac{\partial \text{loss}}{\partial W1_1} = \frac{\partial \text{loss}}{\partial \text{out}} \cdot \frac{\partial \text{out}}{\partial h1_{\text{out}}} \cdot \frac{\partial h1_{\text{out}}}{\partial h1_{\text{net}}} \cdot \frac{\partial h1_{\text{net}}}{\partial W1_1} = \frac{\partial \text{loss}}{\partial h1_{\text{net}}} \cdot x_1$$
+$$\frac{\partial \text{loss}}{\partial W1_3} = \frac{\partial \text{loss}}{\partial \text{out}} \cdot \frac{\partial \text{out}}{\partial h1_{\text{out}}} \cdot \frac{\partial h1_{\text{out}}}{\partial h1_{\text{net}}} \cdot \frac{\partial h1_{\text{net}}}{\partial W1_3} = \frac{\partial \text{loss}}{\partial h1_{\text{net}}} \cdot x_2$$
+$$\frac{\partial \text{loss}}{\partial W1_2} = \frac{\partial \text{loss}}{\partial \text{out}} \cdot \frac{\partial \text{out}}{\partial h2_{\text{out}}} \cdot \frac{\partial h2_{\text{out}}}{\partial h2_{\text{net}}} \cdot \frac{\partial h2_{\text{net}}}{\partial W1_2} = \frac{\partial \text{loss}}{\partial h2_{\text{net}}} \cdot x_1$$
+$$\frac{\partial \text{loss}}{\partial W1_4} = \frac{\partial \text{loss}}{\partial \text{out}} \cdot \frac{\partial \text{out}}{\partial h2_{\text{out}}} \cdot \frac{\partial h2_{\text{out}}}{\partial h2_{\text{net}}} \cdot \frac{\partial h2_{\text{net}}}{\partial W1_4} = \frac{\partial \text{loss}}{\partial h2_{\text{net}}} \cdot x_2$$
+
+##### $\longrightarrow$ *Since $b1$ branches into both hidden neurons, its total gradient sums both paths:*
+$$\frac{\partial \text{loss}}{\partial b1} = \left( \frac{\partial \text{loss}}{\partial h1_{\text{net}}} \cdot \frac{\partial h1_{\text{net}}}{\partial b1} \right) + \left( \frac{\partial \text{loss}}{\partial h2_{\text{net}}} \cdot \frac{\partial h2_{\text{net}}}{\partial b1} \right) = \frac{\partial \text{loss}}{\partial h1_{\text{net}}} \cdot 1 + \frac{\partial \text{loss}}{\partial h2_{\text{net}}} \cdot 1$$
+
+---
+
+#### Phase 1: Node Gradients (Errors for Outputs and Nets)
+
+<img src="imgs/backword1.png" width=800>
+
+### Step 1: The Final Error (The Upstream Gradient)
+##### $\longrightarrow$ First, we calculate the error derivative at the output node:
+
+- ###### **The Network's Guess (`out`):** 2049
+- ###### **The True Answer (`t`):** 2020
+
+$$\frac{\partial \text{loss}}{\partial \text{out}} = \text{out} - t$$
+$$\frac{\partial \text{loss}}{\partial \text{out}} = 2049 - 2020 = 29$$
+
+
+### Step 2: Going Back to Hidden Layer Outputs ($h1_{\text{out}}$ and $h2_{\text{out}}$)
+##### $\longrightarrow$ Multiply upstream blame (29) by the weights in layer W2:
+
+- ###### **For Node h1:**
+$$\frac{\partial \text{loss}}{\partial h1_{\text{out}}} = \left( \frac{\partial \text{loss}}{\partial \text{out}} \right) \cdot \left( \frac{\partial \text{out}}{\partial h1_{\text{out}}} \right)$$
+$$\frac{\partial \text{loss}}{\partial h1_{\text{out}}} = 29 \cdot 3 = 87$$
+
+- ###### **For Node h2:**
+$$\frac{\partial \text{loss}}{\partial h2_{\text{out}}} = \left( \frac{\partial \text{loss}}{\partial \text{out}} \right) \cdot \left( \frac{\partial \text{out}}{\partial h2_{\text{out}}} \right)$$
+$$\frac{\partial \text{loss}}{\partial h2_{\text{out}}} = 29 \cdot 2 = 58$$
+
+
+### Step 3: Going Back Through the Activation Function ($h1_{\text{net}}$ and $h2_{\text{net}}$)
+##### $\longrightarrow$ Multiply by the activation derivative $\frac{\partial}{\partial x}(x^2) = 2x$:
+
+- ###### **For Node h1:**
+$$\frac{\partial \text{loss}}{\partial h1_{\text{net}}} = \left( \frac{\partial \text{loss}}{\partial h1_{\text{out}}} \right) \cdot \left( \frac{\partial h1_{\text{out}}}{\partial h1_{\text{net}}} \right)$$
+$$\frac{\partial \text{loss}}{\partial h1_{\text{net}}} = 87 \cdot (2 \cdot 14) = 87 \cdot 28 = 2436$$
+
+- ###### **For Node h2:**
+$$\frac{\partial \text{loss}}{\partial h2_{\text{net}}} = \left( \frac{\partial \text{loss}}{\partial h2_{\text{out}}} \right) \cdot \left( \frac{\partial h2_{\text{out}}}{\partial h2_{\text{net}}} \right)$$
+$$\frac{\partial \text{loss}}{\partial h2_{\text{net}}} = 58 \cdot (2 \cdot 27) = 58 \cdot 54 = 3132$$
+
+---
+
+#### Phase 2: Weights and Biases Gradients
+
+<img src="imgs/backword2.png" width=800>
+
+### Step 4: Going Back to Output Layer Weights and Bias ($W2$ and $b2$)
+##### $\longrightarrow$ We multiply the upstream error at the output node ($\frac{\partial \text{loss}}{\partial \text{out}} = 29$) by the local inputs:
+
+- ###### **For Weight $W2_1$ (connected to $h1_{\text{out}} = 196$):**
+$$\frac{\partial \text{loss}}{\partial W2_1} = \left( \frac{\partial \text{loss}}{\partial \text{out}} \right) \cdot \left( \frac{\partial \text{out}}{\partial W2_1} \right) = 29 \cdot 196 = 5684$$
+
+- ###### **For Weight $W2_2$ (connected to $h2_{\text{out}} = 729$):**
+$$\frac{\partial \text{loss}}{\partial W2_2} = \left( \frac{\partial \text{loss}}{\partial \text{out}} \right) \cdot \left( \frac{\partial \text{out}}{\partial W2_2} \right) = 29 \cdot 729 = 21141$$
+
+- ###### **For Bias $b2$ (local gradient $\frac{\partial \text{out}}{\partial b2} = 1$):**
+$$\frac{\partial \text{loss}}{\partial b2} = \left( \frac{\partial \text{loss}}{\partial \text{out}} \right) \cdot \left( \frac{\partial \text{out}}{\partial b2} \right) = 29 \cdot 1 = 29$$
+
+
+### Step 5: Going Back to Input Layer Weights and Bias ($W1$ and $b1$)
+##### $\longrightarrow$ We multiply the net errors ($h1_{\text{net}} = 2436$ and $h2_{\text{net}} = 3132$) by the input signals ($x_1 = 4$, $x_2 = 3$) and bias input ($1$):
+
+- ###### **The Weights connected to Node h1:**
+$$\frac{\partial \text{loss}}{\partial W1_1} = \left( \frac{\partial \text{loss}}{\partial h1_{\text{net}}} \right) \cdot \left( \frac{\partial h1_{\text{net}}}{\partial W1_1} \right) = 2436 \cdot 4 = 9744$$
+
+<br>
+
+$$\frac{\partial \text{loss}}{\partial W1_3} = \left( \frac{\partial \text{loss}}{\partial h1_{\text{net}}} \right) \cdot \left( \frac{\partial h1_{\text{net}}}{\partial W1_3} \right) = 2436 \cdot 3 = 7308$$
+
+- ###### **The Weights connected to Node h2:**
+$$\frac{\partial \text{loss}}{\partial W1_2} = \left( \frac{\partial \text{loss}}{\partial h2_{\text{net}}} \right) \cdot \left( \frac{\partial h2_{\text{net}}}{\partial W1_2} \right) = 3132 \cdot 4 = 12528$$
+
+<br>
+
+$$\frac{\partial \text{loss}}{\partial W1_4} = \left( \frac{\partial \text{loss}}{\partial h2_{\text{net}}} \right) \cdot \left( \frac{\partial h2_{\text{net}}}{\partial W1_4} \right) = 3132 \cdot 3 = 9396$$
+
+- ###### **For Bias $b1$ (local gradients $\frac{\partial h1_{\text{net}}}{\partial b1} = 1$ and $\frac{\partial h2_{\text{net}}}{\partial b1} = 1$):**
+$$\frac{\partial \text{loss}}{\partial b1} = \left( \frac{\partial \text{loss}}{\partial h1_{\text{net}}} \cdot 1 \right) + \left( \frac{\partial \text{loss}}{\partial h2_{\text{net}}} \cdot 1 \right)$$
+$$\frac{\partial \text{loss}}{\partial b1} = 2436 \cdot 1 + 3132 \cdot 1 = 2436 + 3132 = 5568$$
+
+---
+
+### Final Gradients Overview
+
+| Parameter / Node | Local Derivative Formula | Local Value | Final Gradient ($\frac{\partial \text{loss}}{\partial \theta}$) |
+| :--- | :--- | :--- | :--- |
+| **Output Node (`out`)** | $\text{out} - t$ | $2049 - 2020$ | **$29$** |
+| **Node $h1_{\text{out}}$** | $W2_1$ | $3$ | **$87$** |
+| **Node $h2_{\text{out}}$** | $W2_2$ | $2$ | **$58$** |
+| **Node $h1_{\text{net}}$** | $2 \cdot h1_{\text{net}}$ | $2 \cdot 14 = 28$ | **$2436$** |
+| **Node $h2_{\text{net}}$** | $2 \cdot h2_{\text{net}}$ | $2 \cdot 27 = 54$ | **$3132$** |
+| **Weight $W2_1$** | $h1_{\text{out}}$ | $196$ | **$5684$** |
+| **Weight $W2_2$** | $h2_{\text{out}}$ | $729$ | **$21141$** |
+| **Bias $b2$** | $1$ | $1$ | **$29$** |
+| **Weight $W1_1$** | $x_1$ | $4$ | **$9744$** |
+| **Weight $W1_3$** | $x_2$ | $3$ | **$7308$** |
+| **Weight $W1_2$** | $x_1$ | $4$ | **$12528$** |
+| **Weight $W1_4$** | $x_2$ | $3$ | **$9396$** |
+| **Bias $b1$** | $1 + 1$ | $1 \text{ (per branch)}$ | **$5568$** |
+
+---
+
+#### Summary
+##### $\longrightarrow$ By linking together simple multiplications (the Chain Rule), we successfully traced the final error of 29 all the way back through the nodes, weights, and biases.
+##### $\longrightarrow$ The network uses these exact gradient values with an optimization algorithm (like Gradient Descent) to update all weights and biases simultaneously.

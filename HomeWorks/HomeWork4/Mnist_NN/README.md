@@ -43,7 +43,7 @@ $$\mathcal{L}(Y, \hat{Y}) = -\frac{1}{B} \sum_{i=1}^{B} \sum_{k=1}^{10} Y_{ik} \
   $$\text{Softmax}(Z)_i = \frac{e^{Z_i - \max(Z)}}{\sum_j e^{Z_j - \max(Z)}}$$
 * **Log Stability:** Adding $\epsilon = 10^{-15}$ prevents $\log(0)$ evaluation errors during backpropagation.
 
-<image src="./statics/forword.png" width=1000></image>
+<image src="../statics/forword.png" width=1000></image>
 
 ### Analytical Backpropagation & Gradient Calculus
 Using the chain rule, gradients are efficiently computed back through each layer:
