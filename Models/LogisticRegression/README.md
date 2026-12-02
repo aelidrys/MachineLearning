@@ -1,6 +1,12 @@
 # Logistic Regression: A Beginner-Friendly Tutorial
 
+[⬅️ Back to Main ML Portfolio](../../README.md)
 
+## Logistic Regression Prerequisites
+
+- ##### [Linear Regression](../LinearRegression/README.md)
+- ##### The natural logarithm (ln) and its derivative
+- ##### The sigmoid and softmax functions, and their derivatives
 
 ## 1. Introduction
 
