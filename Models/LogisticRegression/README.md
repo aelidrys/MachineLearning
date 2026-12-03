@@ -189,11 +189,11 @@ For **two classes**, we want one formula that handles both cases (`y = 1` and `y
 
 Multiplying each term by `y` or `(1 - y)` acts like a switch so only the active class term applies:
 
-$\mathcal{L}_{\text{BCE}} = -y \ln(p) - (1 - y) \ln(1 - p)$
+$\text{L}_{BCE} = -y \ln(p) - (1 - y) \ln(1 - p)$
 
 More generally, with **one-hot encoded labels** across *n* classes (where the true class has `y = 1` and all other classes have `y = 0`), **Categorical Cross-Entropy** is:
 
-$\mathcal{L}_{\text{CE}} = -\sum_{k=1}^{n} y_k \ln(p_k)$
+$\text{L}_{CE} = -\sum_{k=1}^{n} y_k \ln(p_k)$
 
 #### Derivatives and Weight Updates (Gradient Descent)
 
@@ -201,16 +201,16 @@ With respect to $p$, the derivative of $-\ln(p)$ is:
 
 $\frac{d}{dp}\bigl(-\ln(p)\bigr) = -\frac{1}{p}$
 
-Using the chain rule across the full pipeline (linear score $z \to$ activation $p \to$ loss $\mathcal{L}$), the messy intermediate factors cancel out, giving a clean error signal with respect to $z$:
+Using the chain rule across the full pipeline (linear score $z \to$ activation $p \to$ loss ${L}$), the messy intermediate factors cancel out, giving a clean error signal with respect to $z$:
 
-$\frac{\partial \mathcal{L}}{\partial z_k} = p_k - y_k$
+$\frac{\partial L}{\partial z_k} = p_k - y_k$
 
 *(Note: Deriving the softmax gradient for every class score involves the **Jacobian matrix**, which gets technical quickly. For a full walkthrough of the matrix and Jacobian math, see [GeeksforGeeks: Derivative of Softmax Function](https://www.geeksforgeeks.org/the-derivative-of-softmax-function-and-its-prototype-implementation/).)*
 
-From $\frac{\partial \mathcal{L}}{\partial z}$, we get the gradients for the weights and bias and update them in the opposite direction of the gradient using a **learning rate** $\alpha$ (alpha):
-$w = w - α * \frac{∂L}{∂w}$
+From $\frac{\partial {L}}{\partial z}$, we get the gradients for the weights and bias and update them in the opposite direction of the gradient using a **learning rate** $\alpha$ (alpha):
+$w = w - α \frac{∂L}{∂w}$
 
-$b = b - α * \frac{∂L}{∂b}$
+$b = b - α \frac{∂L}{∂b}$
 
 #### Step 5: Repeat (Training Loop)
 
