@@ -167,6 +167,56 @@ z = 1.2 × 2 − 4 = −1.6
 
 Since 0.17 < 0.5, the model predicts **class 0 (fail)**.
 
+### Step 4: Calculate Loss, Compute Gradients, and Update Weights
+
+After getting a probability, the model needs feedback on how far that probability is from the true label. We measure this with a **loss function** (also called cost or error).
+
+#### Why use $-\ln(p)$?
+
+Suppose the true class is `1`:
+- If the predicted probability is close to `1` (say `p = 0.85`), the error should be **small**.
+- If the predicted probability is close to `0` (say `p = 0.15`), the error should be **large**.
+
+For probabilities between `0` and `1`, the natural logarithm $\ln(p)$ is negative, and it grows more negative as $p$ approaches `0`. Adding a minus sign turns it into a positive penalty:
+- When $p = 0.85$: $-\ln(0.85) \approx 0.16$ (small loss)
+- When $p = 0.15$: $-\ln(0.15) \approx 1.89$ (large loss)
+
+#### Binary vs. General Cross-Entropy
+
+For **two classes**, we want one formula that handles both cases (`y = 1` and `y = 0`):
+- When `y = 1`, we penalize low `p` using $-\ln(p)$.
+- When `y = 0`, a low `p` (like `0.1`) is actually *good*, so we penalize high `p` (a `p` close to `1`) using $-\ln(1 - p)$. For example, when `p = 0.1`, $-\ln(1 - 0.1) = -\ln(0.9) \approx 0.11$ (small loss).
+
+Multiplying each term by `y` or `(1 - y)` acts like a switch so only the active class term applies:
+
+$\mathcal{L}_{\text{BCE}} = -y \ln(p) - (1 - y) \ln(1 - p)$
+
+More generally, with **one-hot encoded labels** across *n* classes (where the true class has `y = 1` and all other classes have `y = 0`), **Categorical Cross-Entropy** is:
+
+$\mathcal{L}_{\text{CE}} = -\sum_{k=1}^{n} y_k \ln(p_k)$
+
+#### Derivatives and Weight Updates (Gradient Descent)
+
+With respect to $p$, the derivative of $-\ln(p)$ is:
+
+$\frac{d}{dp}\bigl(-\ln(p)\bigr) = -\frac{1}{p}$
+
+Using the chain rule across the full pipeline (linear score $z \to$ activation $p \to$ loss $\mathcal{L}$), the messy intermediate factors cancel out, giving a clean error signal with respect to $z$:
+
+$\frac{\partial \mathcal{L}}{\partial z_k} = p_k - y_k$
+
+*(Note: Deriving the softmax gradient for every class score involves the **Jacobian matrix**, which gets technical quickly. For a full walkthrough of the matrix and Jacobian math, see [GeeksforGeeks: Derivative of Softmax Function](https://www.geeksforgeeks.org/the-derivative-of-softmax-function-and-its-prototype-implementation/).)*
+
+From $\frac{\partial \mathcal{L}}{\partial z}$, we get the gradients for the weights and bias and update them in the opposite direction of the gradient using a **learning rate** $\alpha$ (alpha):
+$w = w - α * \frac{∂L}{∂w}$
+
+$b = b - α * \frac{∂L}{∂b}$
+
+#### Step 5: Repeat (Training Loop)
+
+One pass through the training data—computing `z`, probabilities, loss, gradients, and updating `w` and `b`—is one step. Repeating this process over many passes (**epochs**) gradually lowers the loss and improves the decision boundary.
+
+
 ---
 
 ## 6. Summary
@@ -182,4 +232,4 @@ Since 0.17 < 0.5, the model predicts **class 0 (fail)**.
 
 **Key idea:** logistic regression = linear equation + sigmoid/softmax + cross-entropy loss.
 
-<img src="images/log_reg_conclusion.png" width=1000 />
+<img src="images/log_reg_conclusion.png" width=800 />
