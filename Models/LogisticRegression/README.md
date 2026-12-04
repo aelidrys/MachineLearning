@@ -143,6 +143,7 @@ We predict the class with the **largest probability** (the `argmax`).
 
 ---
 
+
 #### Quick Example
 
 Suppose we predict whether a student passes (1) or fails (0), using study hours.

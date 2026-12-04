@@ -15,7 +15,35 @@
 
 <img src="img/m_&_c.png" width=500>
 
-### 2 - Linear regression in real problem
+
+### 2 - How linear regression works
+
+#### Linear regression assumes that there is a **linear relation** between the input (the feature `x`) and the target (`y`): when `x` increases, `y` tends to increase (or decrease) at a roughly constant rate.
+
+#### Each example is a point `[x, y]`. Let's take three examples: `[[4, 5], [5, 8], [6, 7.25]]`
+
+<img src="img/how_it_works_points.png" width=500>
+
+#### The points are not exactly on one line, but they follow a trend: a bigger `x` goes with a bigger `y`.
+
+#### Our goal is to find a line that describes this data, so that for a new input `x` we can predict an output `y` close to the real one. We use the line equation:
+#### `y = m*x + c`
+
+#### The line is defined by only two numbers, so "learning" means finding the best values of:
+- #### `m`: the slope (also called the weight)
+- #### `c`: the intercept (also called the bias)
+
+#### The steps:
+1. #### Start with a line (any values of `m` and `c`).
+2. #### Measure how far the line is from the real points (the cost function).
+3. #### Change `m` and `c` to reduce that distance (gradient descent).
+4. #### Repeat until the line fits the data well.
+
+#### For these three points the best line is `m = 1.125` and `c = 1.125` (we will see how to find it in the next sections). Now we can predict: for a new input `x = 7`, `y = 1.125*7 + 1.125 = 9`.
+
+<img src="img/how_it_works_line.png" width=500>
+
+### 3 - Linear regression in real problem
 
 #### One of the most pobuler examples of linear regression usage, is house price prediction. Let's assume that we have a dataset that contains two columns: `house_size` as the input variable and `house_price` as the output variable.
 
@@ -43,6 +71,7 @@
 #### Dataset distribution graph.
 <img src="img/data_distribution.png" width=500>
 
+$${({r}_{praice}-{p}_{praice})}^{2}$$
 
 #### We observe that our data follows a linear distribution, so we can generate a line that represent the most points of our dataset.
 <img src="img/data_best_line.png" width=500>
@@ -52,7 +81,7 @@
 #### Visually, the green line appears to be the best fit. But how can we determine that computationally? How does a program judge which line is better than the others?
 #### A program can judge which line is better than the others, by using cost function
 
-### 3 - Cost or error function
+### 4 - Cost or error function
 
 #### The cost (or error) function calculates the average error for a given line. The error is the difference between the actual house price `y_r` and the predicted house price `y_p`.
 
