@@ -31,7 +31,7 @@ With **one feature**, the equation is the familiar line:
 
 ```
 y = m·x + b
-```
+``` 
 
 With **many features** (for example, five), we simply expand it:
 

@@ -20,7 +20,7 @@
 
 #### Linear regression assumes that there is a **linear relation** between the input (the feature `x`) and the target (`y`): when `x` increases, `y` tends to increase (or decrease) at a roughly constant rate.
 
-#### Each example is a point `[x, y]`. Let's take three examples: `[[4, 5], [5, 8], [6, 7.25]]`
+#### Each example is a point `[x, y]`. Let's take six examples: `[[4, 5], [5, 8], [6, 7.25], [3.5, 5.2], [4.7, 7], [5.2, 7.5]]`
 
 <img src="img/how_it_works_points.png" width=500>
 
@@ -39,7 +39,8 @@
 3. #### Change `m` and `c` to reduce that distance (gradient descent).
 4. #### Repeat until the line fits the data well.
 
-#### For these three points the best line is `m = 1.125` and `c = 1.125` (we will see how to find it in the next sections). Now we can predict: for a new input `x = 7`, `y = 1.125*7 + 1.125 = 9`.
+#### For these six points the best line is approximately `m = 1.14` and `c = 1.27` (we will see how to find it in the next sections). Now we can predict: for a new input `x = 7`, `y = 1.14*7 + 1.27 ≈ 9.25`.
+
 
 <img src="img/how_it_works_line.png" width=500>
 
@@ -101,8 +102,7 @@ $${({r}_{praice}-{p}_{praice})}^{2}$$
 <img src="img/mse.png" width="500">
 
 #### We compute the error in eash point and sume the errors. after that we divides the sume of errors over the number of points, finily we get the average value of error for our line
-
-![img](img/error_table.png)
+<img src="img/error_table.png" width="1000">
 
 #### Now we can take a set of lines and calculate the cost (or average of error) for each one, and select the line with the minimum error.
 
@@ -110,8 +110,8 @@ $${({r}_{praice}-{p}_{praice})}^{2}$$
 
 #### We need a way that is optimized and achievable.
 #### There are two possible solutions:
-- #### [Analytical method (Normal Equation)](#normal-equation)
-- #### [Iterative method (Gradient Descent)](#gradient-descent)
+- #### Analytical method (Normal Equation) [learn more](https://www.geeksforgeeks.org/machine-learning/ml-normal-equation-in-linear-regression/)
+- #### Iterative method (Gradient Descent)
 
 
 ### Gradient descent
@@ -205,9 +205,6 @@ $${({r}_{praice}-{p}_{praice})}^{2}$$
 
 #### For n features `y = W * X` = `x0*m0 + x1*m1 + ... + xn*mn`
 
-### Normal Equation
-
-- #### not complete
 
 ---
 #### This is a simple explanation of the theory behind linear regression. For the implementation, you can check [here](../../Projects/42ft_linear_reg/README.md)
