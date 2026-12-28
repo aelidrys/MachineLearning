@@ -10,7 +10,7 @@
 ## `II` - Linear regression structer
 ### 1 - Line equation
 #### Linear regression begins with the line equation `y = m*x + c`, which is simple. You have the parameters of the line, `m` and `c`, so you can take any input `x` and return the output `y`.
-- #### `m` is the slope of the line (also called the weight),
+- #### `m` is the slope of the line
 - #### `c` is the intercept (the value of `y` when `x = 0`)
 
 <img src="img/m_&_c.png" width=500>
@@ -30,8 +30,8 @@
 #### `y = m*x + c`
 
 #### The line is defined by only two numbers, so "learning" means finding the best values of:
-- #### `m`: the slope (also called the weight)
-- #### `c`: the intercept (also called the bias)
+- #### `m`: the slope (also called the weight `w`)
+- #### `c`: the intercept (also called the bias `b`)
 
 #### The steps:
 1. #### Start with a line (any values of `m` and `c`).
@@ -145,14 +145,16 @@ $${({r}_{praice}-{p}_{praice})}^{2}$$
 
 #### We should decrease `m` to move toward the optimal point `m ≈ 0.72`
 
-#### So how we can know whethr we need to increase or decrease `m`?
+#### So how we can know whether we need to increase or decrease `m`?
 
 #### This is where the derivative helps.
 
 #### We take the derivative of the cost function with respect to`m`, because we are keeping `c` constant, which is:
-#### The cost is:  `cost = ((m*x+c)-y)²`
+#### The cost is:  $cost = \frac{1}{2N}\sum{((m*x+c)-y)²}$
 
-#### Taking the derivative with respect to m: `d(cost)/dm = 2 ((m*x+c)-y) * x` 
+#### Taking the derivative with respect to m: $\frac{d(cost)}{dm} = \frac{2}{2N}\sum{((m*x+c)-y) * x} = \frac{1}{N}\sum{((m*x+c)-y) * x}$
+
+> **NOTE:** ` ` **$\frac{d(U^{2})}{dx} = 2 U * \frac{d(U)}{dx}$**
 
 #### If we start from the left (e.g., `m = 0.5`), the derivative is negative because the curve is going down.
 
