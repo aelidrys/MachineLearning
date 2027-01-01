@@ -11,7 +11,7 @@
 ### 1 - Line equation
 #### Linear regression begins with the line equation `y = m*x + c`, which is simple. You have the parameters of the line, `m` and `c`, so you can take any input `x` and return the output `y`.
 - #### `m` is the slope of the line
-- #### `c` is the intercept (the value of `y` when `x = 0`)
+- #### `c` is the intercept of the line with the vertical axis `y` (the value of `y` when `x = 0`)
 
 <img src="img/m_&_c.png" width=500>
 
@@ -31,7 +31,7 @@
 
 #### The line is defined by only two numbers, so "learning" means finding the best values of:
 - #### `m`: the slope (also called the weight `w`)
-- #### `c`: the intercept (also called the bias `b`)
+- #### `c`: the intercept of the line with the vertical axis `y` (also called the bias `b`)
 
 #### The steps:
 1. #### Start with a line (any values of `m` and `c`).
@@ -102,7 +102,7 @@ $${({r}_{praice}-{p}_{praice})}^{2}$$
 <img src="img/mse.png" width="500">
 
 #### We compute the error in eash point and sume the errors. after that we divides the sume of errors over the number of points, finily we get the average value of error for our line
-<img src="img/error_table.png" width="1000">
+<img src="img/error_table.png" width="700">
 
 #### Now we can take a set of lines and calculate the cost (or average of error) for each one, and select the line with the minimum error.
 
@@ -134,14 +134,14 @@ $${({r}_{praice}-{p}_{praice})}^{2}$$
 
 #### Let's assume that we will initialize `m` by `m = 0.5`. What should we do to reach the minimum, increase or decrease `m`?
 
-<img src="img/L_to_minimum0.png" width="800">
+<img src="img/L_to_minimum0.png" width="650">
 
 #### You can try to answer about this question.
 
 #### It's simple we should increase `m` to reach the optimat point `m ≈ 0.72`
 
 #### Now let's assume that we will initialize `m` by `m = 0.95`, what should we do this time?
-<img src="img/R_to_minimum0.png" width="800">
+<img src="img/R_to_minimum0.png" width="650">
 
 #### We should decrease `m` to move toward the optimal point `m ≈ 0.72`
 
@@ -158,7 +158,7 @@ $${({r}_{praice}-{p}_{praice})}^{2}$$
 
 #### If we start from the left (e.g., `m = 0.5`), the derivative is negative because the curve is going down.
 
-<img src="img/L_to_minimum.png" width="800">
+<img src="img/L_to_minimum.png" width="650">
 
 #### Since we want to increase `m`, we use the update rule `new_m = m - grd`, where grd represents the derivative.
 
@@ -170,10 +170,10 @@ $${({r}_{praice}-{p}_{praice})}^{2}$$
 
 #### So, by repeatedly applying the rule `new_m = m - grd`, we gradually move toward the value of `m` that gives the optimal error.
 
-<img src="img/grd1.png" width="800">
+<img src="img/grd1.png" width="650">
 
 #### If we take a point from the right of the minimum(e,g, `m = 0.95`), the derivative is positive, because the curve going up.
-<img src="img/R_to_minimum.png" width="800">
+<img src="img/R_to_minimum.png" width="650">
 
 #### Now we want to decrease `m`, here also we use the update rule `new_m = m - grd`.
 
@@ -185,7 +185,7 @@ $${({r}_{praice}-{p}_{praice})}^{2}$$
 
 #### So, by repeatedly applying the rule `new_m = m - grd`, we gradually move toward the value of `m` that gives the optimal error.
 
-<img src="img/grd2.png" width="800">
+<img src="img/grd2.png" width="650">
 
 #### Until now, we’ve seen how to move toward the minimum, but how do we know when we've reached it?
 
